@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhishGuard — Full Report</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+</head>
+<body data-page="report">
+
+  <nav class="topbar">
+    <div class="logo">
+      <i class="fa-solid fa-shield-halved"></i>
+      PhishGuard
+      <span class="version">v3.1</span>
+    </div>
+
+    <div class="nav-links">
+      <a href="/"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+      <a href="/report" class="active"><i class="fa-solid fa-file-waveform"></i> Report</a>
+    </div>
+
+    <div class="status-badge">
+      <div class="pulse-dot"></div>
+      THREAT ENGINE ACTIVE
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <div style="margin-bottom:32px">
+      <div class="hero-tag" style="margin-bottom:16px">
+        <i class="fa-solid fa-file-waveform"></i> DETAILED ANALYSIS REPORT
+      </div>
+      <h1 style="font-size:2rem;font-weight:800;color:#fff;letter-spacing:-.02em">
+        Threat Intelligence Report
+      </h1>
+      <p style="color:var(--muted);margin-top:6px">
+        Full multi-layer breakdown of the analysed URL
+      </p>
+    </div>
+
+    <!-- Verdict -->
+    <div id="report-verdict" class="section-gap">
+      <div class="verdict-card">
+        <h2>Analysis Report</h2>
+      </div>
+    </div>
+
+    <!-- Top metrics -->
+    <div class="grid-2 section-gap" style="align-items:start">
+      <div class="card" style="display:flex;flex-direction:column;align-items:center;gap:20px;padding:32px">
+        <div style="font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600">
+          ML Threat Score
+        </div>
+
+        <div class="score-ring-wrap">
+          <div class="score-ring" id="ml-ring">
+            <svg width="160" height="160" viewBox="0 0 160 160">
+              <circle class="track" cx="80" cy="80" r="66"></circle>
+              <circle class="fill" cx="80" cy="80" r="66" stroke-dasharray="415" stroke-dashoffset="415"></circle>
+            </svg>
+            <div class="label">
+              <span class="pct metric-value" id="report-ml-score">0%</span>
+              <span class="sub">ML SCORE</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="ai-confidence" style="font-size:1rem;font-weight:700;color:#fff">0%</div>
+
+        <p style="font-size:.8rem;color:var(--muted);text-align:center;max-width:220px">
+          Gradient-boosted ensemble model trained for phishing detection and validator consensus.
+        </p>
+      </div>
+
+      <div class="card">
+        <div style="font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:12px">
+          Threat Score Distribution
+        </div>
+        <div class="chart-container">
+          <canvas id="reportBar"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detailed score table -->
+    <div class="section-gap">
+      <div class="section-head">
+        <h2><i class="fa-solid fa-table"></i> Detailed Score Breakdown</h2>
+      </div>
+
+      <div class="card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>Confidence</th>
+              <th>Stake</th>
+              <th>Decision</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>HTML Validator</td>
+              <td class="conf-html">Loaded from latest analysis</td>
+              <td class="stake-html">Loaded from latest analysis</td>
+              <td class="decision-html">Loaded from latest analysis</td>
+            </tr>
+            <tr>
+              <td>JavaScript Validator</td>
+              <td class="conf-js">Loaded from latest analysis</td>
+              <td class="stake-js">Loaded from latest analysis</td>
+              <td class="decision-js">Loaded from latest analysis</td>
+            </tr>
+            <tr>
+              <td>Infrastructure Validator</td>
+              <td class="conf-infra">Loaded from latest analysis</td>
+              <td class="stake-infra">Loaded from latest analysis</td>
+              <td class="decision-infra">Loaded from latest analysis</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Validator cards -->
+    <div class="section-gap">
+      <div class="section-head">
+        <h2><i class="fa-solid fa-shield-check"></i> Validator Analysis</h2>
+      </div>
+
+      <div class="grid-3">
+
+        <div class="validator-card">
+          <div class="section-head" style="margin-bottom:12px">
+            <h2 style="font-size:.88rem"><i class="fa-solid fa-code"></i> HTML Validator</h2>
+            <div class="chip neutral decision">—</div>
+          </div>
+
+          <div class="prog-bar" style="margin-bottom:16px">
+            <div class="prog-fill" style="width:0%"></div>
+          </div>
+
+          <div class="validator-stat" style="margin-bottom:8px">
+            <span>Confidence</span>
+            <strong class="conf">0%</strong>
+          </div>
+
+          <div class="validator-stat">
+            <span>Stake Weight</span>
+            <strong class="stake">0</strong>
+          </div>
+
+          <div style="margin-top:16px;font-size:.75rem;color:var(--muted);line-height:1.5">
+            Inspects suspicious DOM patterns, form targets, hidden fields, and phishing-like HTML structure.
+          </div>
+        </div>
+
+        <div class="validator-card">
+          <div class="section-head" style="margin-bottom:12px">
+            <h2 style="font-size:.88rem"><i class="fa-brands fa-js"></i> JS Behaviour Analyser</h2>
+            <div class="chip neutral decision">—</div>
+          </div>
+
+          <div class="prog-bar" style="margin-bottom:16px">
+            <div class="prog-fill" style="width:0%"></div>
+          </div>
+
+          <div class="validator-stat" style="margin-bottom:8px">
+            <span>Confidence</span>
+            <strong class="conf">0%</strong>
+          </div>
+
+          <div class="validator-stat">
+            <span>Stake Weight</span>
+            <strong class="stake">0</strong>
+          </div>
+
+          <div style="margin-top:16px;font-size:.75rem;color:var(--muted);line-height:1.5">
+            Detects obfuscated scripts, event-hook abuse, redirects, and malicious browser behaviour.
+          </div>
+        </div>
+
+        <div class="validator-card">
+          <div class="section-head" style="margin-bottom:12px">
+            <h2 style="font-size:.88rem"><i class="fa-solid fa-server"></i> Infrastructure Inspector</h2>
+            <div class="chip neutral decision">—</div>
+          </div>
+
+          <div class="prog-bar" style="margin-bottom:16px">
+            <div class="prog-fill" style="width:0%"></div>
+          </div>
+
+          <div class="validator-stat" style="margin-bottom:8px">
+            <span>Confidence</span>
+            <strong class="conf">0%</strong>
+          </div>
+
+          <div class="validator-stat">
+            <span>Stake Weight</span>
+            <strong class="stake">0</strong>
+          </div>
+
+          <div style="margin-top:16px;font-size:.75rem;color:var(--muted);line-height:1.5">
+            Checks SSL, DNS, host signals, age/reputation indicators, and suspicious infrastructure clues.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Final classification + blockchain -->
+    <div class="grid-2 section-gap" style="align-items:start">
+      <div class="card">
+        <div style="font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:12px">
+          Final Classification
+        </div>
+        <div class="chart-container">
+          <canvas id="reportPie"></canvas>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-head">
+          <h2><i class="fa-solid fa-cubes-stacked"></i> Blockchain Record</h2>
+        </div>
+
+        <div class="card">
+          <div class="final-tx-box" style="margin-top:0">
+            <i class="fa-solid fa-lock"></i>
+            <div>
+              <div style="font-size:.65rem;color:var(--muted);font-family:var(--font-mono);margin-bottom:4px">
+                FINAL TRANSACTION HASH
+              </div>
+              <div class="final-tx-hash" id="report-tx">—</div>
+            </div>
+          </div>
+
+          <div style="margin-top:16px;padding:12px;background:rgba(0,229,160,.05);border:1px solid rgba(0,229,160,.15);border-radius:8px;font-size:.75rem;color:var(--muted);line-height:1.6">
+            <i class="fa-solid fa-circle-info" style="color:var(--safe);margin-right:6px"></i>
+            Latest analysis verdict and validator consensus are shown here from the most recent dashboard scan.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- System intelligence -->
+    <div class="section-gap">
+      <div class="section-head">
+        <h2><i class="fa-solid fa-microchip"></i> System Intelligence</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card" style="text-align:center">
+          <div class="metric-icon blue" style="margin:0 auto 12px">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <div style="font-size:1.4rem;font-weight:800;color:#fff" id="ai-confidence-2">ACTIVE</div>
+          <div style="font-size:.75rem;color:var(--muted);margin-top:4px">AI Confidence Engine</div>
+          <div style="font-size:.68rem;color:var(--accent);margin-top:8px;font-family:var(--font-mono)">
+            Gradient-Boosted Ensemble
+          </div>
+        </div>
+
+        <div class="card" style="text-align:center">
+          <div class="metric-icon purple" style="margin:0 auto 12px">
+            <i class="fa-solid fa-arrows-to-dot"></i>
+          </div>
+          <div style="font-size:1.4rem;font-weight:800;color:#fff">3-of-3</div>
+          <div style="font-size:.75rem;color:var(--muted);margin-top:4px">Validator Consensus</div>
+          <div style="font-size:.68rem;color:#a78bfa;margin-top:8px;font-family:var(--font-mono)">
+            Proof-of-Stake Voting
+          </div>
+        </div>
+
+        <div class="card" style="text-align:center">
+          <div class="metric-icon green" style="margin:0 auto 12px">
+            <i class="fa-solid fa-satellite-dish"></i>
+          </div>
+          <div style="font-size:1.4rem;font-weight:800;color:var(--safe)">ONLINE</div>
+          <div style="font-size:.75rem;color:var(--muted);margin-top:4px">Threat Monitoring</div>
+          <div style="font-size:.68rem;color:var(--safe);margin-top:8px;font-family:var(--font-mono)">
+            Report from latest analysis
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div style="display:flex;justify-content:center;gap:12px;margin-top:40px;flex-wrap:wrap">
+      <a href="/" class="btn btn-back"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+      <button class="btn btn-report" onclick="window.print()"><i class="fa-solid fa-print"></i> Print Report</button>
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+  
+</body>
+</html>
